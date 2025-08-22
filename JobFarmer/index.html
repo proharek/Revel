@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ферма Ганса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body, html {
+            background: #0f1923;
+            color: #e0e0e0;
+            height: 100%;
+            overflow: hidden;
+        }
+        .container {
+            width: 600px;
+            margin: 40px auto;
+            background: #1a2733;
+            border: 1px solid #2c5d3c;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        .header {
+            background: #2c5d3c;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+        .header h4 {
+            color: #fff;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+        .info-bar {
+            background: #111b26;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95em;
+            color: #a0d468;
+        }
+        .tabs {
+            display: flex;
+            background: #16202c;
+            border-bottom: 1px solid #2c5d3c;
+        }
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            text-align: center;
+            flex: 1;
+            background: #16202c;
+            color: #ccc;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        .tab.active {
+            background: #2c5d3c;
+            color: #fff;
+        }
+        .content {
+            padding: 20px;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .work-btn {
+            width: 100%;
+            padding: 12px;
+            background: #2c5d3c;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        .work-btn:hover {
+            background: #3a7d52;
+        }
+        .work-btn.off {
+            background: #555;
+        }
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .item {
+            background: #1e2d3b;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #2c5d3c;
+        }
+        .item img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 8px;
+        }
+        .item .name {
+            font-size: 0.9em;
+            color: #e0e0e0;
+            margin-bottom: 5px;
+        }
+        .item .price {
+            font-size: 0.85em;
+            color: #a0d468;
+            font-weight: 600;
+        }
+        .upgrades {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .upgrade {
+            background: #1e2d3b;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #2c5d3c;
+        }
+        .upgrade h5 {
+            color: #e0e0e0;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+        .upgrade p {
+            font-size: 0.85em;
+            color: #ccc;
+            margin-bottom: 10px;
+        }
+        .upgrade button {
+            width: 100%;
+            padding: 8px;
+            background: #2c5d3c;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .upgrade button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .level-info {
+            text-align: center;
+            padding: 10px;
+            background: #16202c;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            color: #e0e0e0;
+        }
+        .info-text {
+            text-align: center;
+            color: #ccc;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        .info-text strong {
+            color: #a0d468;
+        }
+        .info-section {
+            margin: 15px 0;
+            padding: 10px;
+            background: #16202c;
+            border-radius: 8px;
+            border: 1px solid #2c5d3c;
+        }
+        .info-section h5 {
+            color: #a0d468;
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        .info-section ul {
+            text-align: left;
+            margin: 10px 20px;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+        .info-section li {
+            margin-bottom: 5px;
+        }
+        .warning {
+            color: #ff6b6b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="close-btn" onclick="closeFarmerMenu()">✕</button>
+
+        <div class="header">
+            <img src="images/farmer/hans.png" alt="Ферма Ганса" class="avatar">
+            <h4>Ферма Ганса</h4>
+        </div>
+
+        <div class="info-bar">
+            <span>Уровень: <strong id="level">1</strong></span>
+            <span>Опыт: <strong id="exp">0</strong></span>
+            <span>Семена: <strong id="seedcount">0</strong></span>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="changePage(0)">Работа</div>
+            <div class="tab" onclick="changePage(1)">Инфо</div>
+            <div class="tab" onclick="changePage(2)">Инструменты</div>
+            <div class="tab" onclick="changePage(3)">Улучшения</div>
+        </div>
+
+        <div class="content">
+            <!-- Страница 0: Работа -->
+            <div class="page active" id="page-0">
+                <div class="level-info">
+                    Уровень <span id="level-val">1</span> из <span id="maxlvl">10</span>
+                </div>
+                <button class="work-btn" id="work-btn" onclick="startWork(!this.classList.contains('off'))">
+                    Устроиться на работу
+                </button>
+                <p class="info-text">
+                    На этой работе вам предстоит сажать семена, выращивать урожай и собирать его. 
+                    Затем вы можете продавать продукцию на рынке по текущему курсу, который меняется каждый час. 
+                    <br><br>
+                    Чтобы увеличить прибыль и эффективность, покупайте улучшения: автополив, удобрения и работника. 
+                    <br><br>
+                    Подробнее о возможностях фермы — читайте во вкладке <strong>«Инфо»</strong>.
+                </p>
+            </div>
+
+            <!-- Страница 1: Инфо -->
+            <div class="page" id="page-1">
+                <p class="info-text">
+                    Добро пожаловать на <strong>Ферму Ганса</strong>! Здесь ты можешь зарабатывать, выращивая и продавая урожай. 
+                    Ниже — всё, что тебе нужно знать, чтобы начать.
+                </p>
+
+                <div class="info-section">
+                    <h5>🌱 Как работает ферма</h5>
+                    <ul>
+                        <li><strong>1.</strong> Устройся на работу — нажми кнопку "Устроиться на работу"</li>
+                        <li><strong>2.</strong> Купи семена у скупщика</li>
+                        <li><strong>3.</strong> Подойди к грядке — посади семена</li>
+                        <li><strong>4.</strong> Подожди, пока урожай вырастет</li>
+                        <li><strong>5.</strong> Собери урожай и продай его за деньги</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h5>🔓 Доступ к семенам</h5>
+                    <p>Чтобы получить доступ к новым культурам, нужно повышать уровень фермера:</p>
+                    <ul>
+                        <li><strong>Уровень 1:</strong> Пшеница</li>
+                        <li><strong>Уровень 2:</strong> Огурец</li>
+                        <li><strong>Уровень 3:</strong> Помидор</li>
+                        <li><strong>Уровень 4:</strong> Капуста</li>
+                        <li><strong>Уровень 5:</strong> Картофель</li>
+                        <li><strong>Уровень 6:</strong> Черника</li>
+                        <li><strong>Уровень 7:</strong> Малина</li>
+                        <li><strong>Уровень 8:</strong> Клубника</li>
+                        <li><strong>Уровень 10:</strong> Марихуана</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h5>⚠️ Конопля — запрещённый вид</h5>
+                    <p class="warning">Выращивание конопли — <strong>нелегальное</strong>. Полиция может арестовать вас при обнаружении!</p>
+                    <ul>
+                        <li>Сажать можно <strong>на обычных грядках</strong>, как и другие семена</li>
+                        <li>Не выставляйте на виду — <strong>полиция следит</strong></li>
+                        <li>Продавать — можно на рынке, как и любой другой урожай</li>
+                        <li>При аресте — <strong>штраф и конфискация урожая</strong></li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h5>⏰ Что будет с урожаем?</h5>
+                    <p>Если вы не соберёте урожай вовремя:</p>
+                    <ul>
+                        <li>Он <strong>исчезнет через 3 минуты</strong> после созревания</li>
+                        <li>Это касается <strong>всех культур</strong> — от пшеницы до марихуаны</li>
+                        <li>Собрать после — уже нельзя</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h5>🛠️ Зачем нужны инструменты?</h5>
+                    <ul>
+                        <li><strong>Лейка</strong> — нужна для полива. Без неё семена не приживутся</li>
+                        <li><strong>Секатор</strong> — позволяет быстрее собирать урожай</li>
+                        <li><strong>Лопата</strong> — нужна для подготовки грядок и ускорения работы</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h5>💧 Как поливать?</h5>
+                    <ul>
+                        <li>Купи <strong>лейку</strong> (800$) во вкладке "Инструменты"</li>
+                        <li>Подойди к бочке или ручью — нажми <strong>E</strong>, чтобы наполнить</li>
+                        <li>После посадки лейка автоматически опустошается</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h5>💰 Где продавать?</h5>
+                    <p>Рядом с фермой находится <strong>скупщик</strong>. Подойди к нему и нажми <strong>E</strong>, чтобы продать урожай по текущему курсу.</p>
+                </div>
+            </div>
+
+            <!-- Страница 2: Инструменты -->
+            <div class="page" id="page-2">
+                <div class="item-grid">
+                    <div class="item" onclick="buyTool('wateringcan')">
+                        <img src="package://images/items/inv-item-watering-can.png" alt="Лейка">
+                        <div class="name">Лейка</div>
+                        <div class="price">$800</div>
+                    </div>
+                    <div class="item" onclick="buyTool('pruningshears')">
+                        <img src="package://images/items/inv-item-pruning-shears.png" alt="Секатор">
+                        <div class="name">Секатор</div>
+                        <div class="price">$1200</div>
+                    </div>
+                    <div class="item" onclick="buyTool('shovel')">
+                        <img src="package://images/items/inv-item-shovel.png" alt="Лопата">
+                        <div class="name">Лопата</div>
+                        <div class="price">$1500</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Страница 3: Улучшения -->
+            <div class="page" id="page-3">
+                <div class="upgrades">
+                    <div class="upgrade">
+                        <h5>Автополив</h5>
+                        <p>Увеличивает скорость роста растений</p>
+                        <button id="btn-sprinkler" onclick="buyUpgrade('sprinkler')">Купить за $5000</button>
+                    </div>
+                    <div class="upgrade">
+                        <h5>Ящик для урожая</h5>
+                        <p>Увеличивает вместимость при сборе</p>
+                        <button id="btn-wheelbarrow" onclick="buyUpgrade('wheelbarrow')">Купить за $3000</button>
+                    </div>
+                    <div class="upgrade">
+                        <h5>Удобрение</h5>
+                        <p>Увеличивает урожайность на 25%</p>
+                        <button id="btn-fertilizer" onclick="buyUpgrade('fertilizer')">Добавить за $500</button>
+                    </div>
+                    <div class="upgrade">
+                        <h5>Нанятый работник</h5>
+                        <p>Собирает урожай за вас</p>
+                        <button id="btn-worker" onclick="buyUpgrade('worker')">Купить за $8000</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="package://cef/jquery.min.js"></script>
+    <script src="package://cef/vue.min.js"></script>
+    <script src="farmer.js"></script>
+
+    <script>
+        function closeFarmerMenu() {
+            mp.trigger("closeJobMenu");
+        }
+
+        function startWork(state) {
+            mp.trigger("changeWorkState", state);
+        }
+
+        function buyTool(type) {
+            mp.trigger("buyFarmerTool", type);
+        }
+
+        function buyUpgrade(type) {
+            mp.trigger("buyFarmerUpgrade", type);
+        }
+
+        function changePage(page) {
+            mp.trigger("changePage", page);
+        }
+    </script>
+</body>
+</html>

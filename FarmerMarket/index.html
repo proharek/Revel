@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скупщик</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body, html {
+            background: #0f1923;
+            color: #e0e0e0;
+            height: 100%;
+            overflow: hidden;
+        }
+        .container {
+            width: 600px;
+            margin: 40px auto;
+            background: #1a2733;
+            border: 1px solid #2c5d3c;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        .header {
+            background: #2c5d3c;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+        .header h4 {
+            color: #fff;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+        .info-bar {
+            background: #111b26;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95em;
+            color: #a0d468;
+        }
+        .tabs {
+            display: flex;
+            background: #16202c;
+            border-bottom: 1px solid #2c5d3c;
+        }
+        .tab {
+            padding: 15px 20px;
+            cursor: pointer;
+            text-align: center;
+            flex: 1;
+            background: #16202c;
+            color: #ccc;
+            transition: all 0.3s;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        .tab.active {
+            background: #2c5d3c;
+            color: #fff;
+        }
+        .content {
+            padding: 20px;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .item {
+            background: #1e2d3b;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #2c5d3c;
+        }
+        .item:hover {
+            background: #2c5d3c;
+            transform: translateY(-2px);
+        }
+        .item img {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 8px;
+        }
+        .item .name {
+            font-size: 0.9em;
+            color: #e0e0e0;
+            margin-bottom: 5px;
+        }
+        .item .price {
+            font-size: 0.85em;
+            color: #a0d468;
+            font-weight: 600;
+        }
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="close-btn" onclick="closeMarket()">✕</button>
+
+        <div class="header">
+            <img src="images/market/jones.png" alt="Скупщик Джонс" class="avatar">
+            <h4>Скупщик Джонс</h4>
+        </div>
+
+        <div class="info-bar">
+            <span>Курс: <strong id="curs">$3</strong></span>
+            <span>Урожай: <strong id="hays">0</strong></span>
+            <span>Семена: <strong id="seedcount">0</strong></span>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="changePage(0)">Купить семена</div>
+            <div class="tab" onclick="changePage(1)">Продать урожай</div>
+        </div>
+
+        <div class="content">
+            <!-- Страница 0: Покупка семян -->
+            <div class="page active" id="page-0">
+                <div class="item-grid">
+                    <div class="item" onclick="buySeed('WheatSeed', 1)">
+                        <img src="package://images/items/inv-item-wheat-seed.png" alt="Семена пшеницы">
+                        <div class="name">Семена пшеницы</div>
+                        <div class="price">$5</div>
+                    </div>
+                    <div class="item" onclick="buySeed('CucumberSeed', 1)">
+                        <img src="package://images/items/inv-item-cucumber-seed.png" alt="Семена огурца">
+                        <div class="name">Семена огурца</div>
+                        <div class="price">$6</div>
+                    </div>
+                    <div class="item" onclick="buySeed('TomatoSeed', 1)">
+                        <img src="package://images/items/inv-item-tomato-seed.png" alt="Семена помидора">
+                        <div class="name">Семена помидора</div>
+                        <div class="price">$7</div>
+                    </div>
+                    <div class="item" onclick="buySeed('CabbageSeed', 1)">
+                        <img src="package://images/items/inv-item-cabbage-seed.png" alt="Семена капусты">
+                        <div class="name">Семена капусты</div>
+                        <div class="price">$6</div>
+                    </div>
+                    <div class="item" onclick="buySeed('PotatoSeed', 1)">
+                        <img src="package://images/items/inv-item-potato-seed.png" alt="Семена картошки">
+                        <div class="name">Семена картошки</div>
+                        <div class="price">$8</div>
+                    </div>
+                    <div class="item" onclick="buySeed('BlueberrySeed', 1)">
+                        <img src="package://images/items/inv-item-blueberry-seed.png" alt="Семена черники">
+                        <div class="name">Семена черники</div>
+                        <div class="price">$10</div>
+                    </div>
+                    <div class="item" onclick="buySeed('RaspberrySeed', 1)">
+                        <img src="package://images/items/inv-item-raspberry-seed.png" alt="Семена малины">
+                        <div class="name">Семена малины</div>
+                        <div class="price">$10</div>
+                    </div>
+                    <div class="item" onclick="buySeed('StrawberrySeed', 1)">
+                        <img src="package://images/items/inv-item-strawberry-seed.png" alt="Семена клубники">
+                        <div class="name">Семена клубники</div>
+                        <div class="price">$10</div>
+                    </div>
+                    <div class="item" onclick="buySeed('MarijuanaSeed', 1)">
+                        <img src="package://images/items/inv-item-marijuana-seed.png" alt="Семена марихуаны">
+                        <div class="name">Семена марихуаны</div>
+                        <div class="price">$50</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Страница 1: Продажа урожая -->
+            <div class="page" id="page-1">
+                <div class="item-grid">
+                    <div class="item" onclick="sellHarvest('Wheat', 1)">
+                        <img src="package://images/items/inv-item-wheat.png" alt="Пшеница">
+                        <div class="name">Пшеница</div>
+                        <div class="price" id="price-wheat">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Cucumber', 1)">
+                        <img src="package://images/items/inv-item-cucumber.png" alt="Огурец">
+                        <div class="name">Огурец</div>
+                        <div class="price" id="price-cucumber">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Tomato', 1)">
+                        <img src="package://images/items/inv-item-tomato.png" alt="Помидор">
+                        <div class="name">Помидор</div>
+                        <div class="price" id="price-tomato">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Cabbage', 1)">
+                        <img src="package://images/items/inv-item-cabbage.png" alt="Капуста">
+                        <div class="name">Капуста</div>
+                        <div class="price" id="price-cabbage">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Potato', 1)">
+                        <img src="package://images/items/inv-item-potato.png" alt="Картошка">
+                        <div class="name">Картошка</div>
+                        <div class="price" id="price-potato">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Blueberry', 1)">
+                        <img src="package://images/items/inv-item-blueberry.png" alt="Черника">
+                        <div class="name">Черника</div>
+                        <div class="price" id="price-blueberry">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Raspberry', 1)">
+                        <img src="package://images/items/inv-item-raspberry.png" alt="Малина">
+                        <div class="name">Малина</div>
+                        <div class="price" id="price-raspberry">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Strawberry', 1)">
+                        <img src="package://images/items/inv-item-strawberry.png" alt="Клубника">
+                        <div class="name">Клубника</div>
+                        <div class="price" id="price-strawberry">$3</div>
+                    </div>
+                    <div class="item" onclick="sellHarvest('Marijuana', 1)">
+                        <img src="package://images/items/inv-item-marijuana.png" alt="Марихуана">
+                        <div class="name">Марихуана</div>
+                        <div class="price" id="price-marijuana">$3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="package://cef/jquery.min.js"></script>
+    <script src="package://cef/vue.min.js"></script>
+    <script src="market.js"></script>
+
+    <script>
+        function closeMarket() {
+            mp.trigger("closeJobMenu");
+        }
+
+        function buySeed(type, count) {
+            mp.trigger("farmerBuy", type, count);
+        }
+
+        function sellHarvest(type, count) {
+            mp.trigger("farmerSell", type, count);
+        }
+
+        function changePage(page) {
+            mp.trigger("changePage", page);
+        }
+    </script>
+</body>
+</html>

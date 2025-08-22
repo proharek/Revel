@@ -1,0 +1,308 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    overflow: hidden;
+}
+
+#app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.market {
+    width: 400px;
+    max-width: 90vw;
+    background: rgba(30, 30, 35, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #3a3a3a;
+    border-radius: 14px;
+    overflow: hidden;
+    color: #f0f0f0;
+    font-size: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Заголовок NPC */
+.npc-header {
+    background: #2c5d3c;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.npc-header .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #4CAF50;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Описание */
+.description {
+    padding: 12px 16px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #ccc;
+    background: rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #333;
+}
+
+.description p {
+    margin-bottom: 8px;
+}
+
+/* Информация */
+.info {
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.15);
+    border-bottom: 1px solid #333;
+}
+
+.info .row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.info .row:last-child {
+    margin-bottom: 0;
+}
+
+/* Навигация */
+.nav {
+    display: flex;
+    gap: 10px;
+    padding: 12px 15px;
+    background: #2a2a2a;
+}
+
+.nav button {
+    flex: 1;
+    padding: 10px;
+    background: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.nav button:hover {
+    background: #2980b9;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.nav button.active {
+    background: #2c5d3c;
+    box-shadow: 0 0 0 2px #4CAF50 inset;
+}
+
+/* Заголовок страницы */
+.page h3 {
+    padding: 15px;
+    text-align: center;
+    color: #2ecc71;
+    font-size: 18px;
+    border-bottom: 1px solid #444;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Список предметов */
+.items {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.items::-webkit-scrollbar {
+    width: 6px;
+}
+
+.items::-webkit-scrollbar-track {
+    background: #222;
+    border-radius: 3px;
+}
+
+.items::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 3px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    background: rgba(50, 50, 50, 0.6);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    gap: 12px;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.item img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #111;
+    padding: 4px;
+    border: 1px solid #444;
+}
+
+.details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.details .name {
+    font-weight: 500;
+    color: #ddd;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 150px;
+}
+
+.details .price {
+    color: #2ecc71;
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 2px;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.actions input {
+    width: 50px;
+    text-align: center;
+    padding: 5px;
+    border: 1px solid #555;
+    background: #222;
+    color: #eee;
+    border-radius: 6px;
+    font-size: 13px;
+    outline: none;
+}
+
+.actions input:focus {
+    border-color: #3498db;
+    background: #2a2a2a;
+}
+
+.actions button {
+    padding: 5px 8px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.actions button:nth-child(1),
+.actions button:nth-child(3) {
+    background: #777;
+    color: white;
+}
+
+.actions button:nth-child(1):hover,
+.actions button:nth-child(3):hover {
+    background: #666;
+}
+
+.buy-btn {
+    background: #2ecc71 !important;
+    color: white !important;
+}
+
+.buy-btn:hover {
+    background: #27ae60 !important;
+    transform: scale(1.05);
+}
+
+.sell-btn {
+    background: #e74c3c !important;
+    color: white !important;
+}
+
+.sell-btn:hover {
+    background: #c0392b !important;
+    transform: scale(1.05);
+}
+
+/* Кнопка "Назад" */
+.back-btn {
+    width: 100%;
+    padding: 12px;
+    background: #95a5a6;
+    color: white;
+    border: none;
+    border-top: 1px solid #444;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    background: #7f8c8d;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Адаптив */
+@media (max-width: 420px) {
+    .market {
+        width: 95vw;
+    }
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+}
